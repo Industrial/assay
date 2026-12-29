@@ -34,6 +34,11 @@ rstest = "0.28"
 nixq = { workspace = true, features = ["test-support"] }
 bin-contract-support.workspace = true
 
+[features]
+default = ["cli-exit"]
+# Kept for compatibility: id_effect_cli is no longer optional, so this is a no-op.
+cli-exit = []
+
 [package.metadata.docs.rs]
 all-features = true
 rustdoc-args = ["--cfg", "docsrs"]

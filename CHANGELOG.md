@@ -13,9 +13,6 @@ and the workspace uses [Semantic Versioning](https://semver.org/) with one share
 
 ### Removed
 
-- The no-op `cli-exit` cargo feature (every crate) and the reserved, empty `process-pool`
-  feature (`nix-assay`). Dependents that name them in `features = [...]` must drop them;
-  the default feature set is now empty and behaviour is unchanged.
 - `nix-assay`: the unused `criterion` dev-dependency.
 
 ### Fixed
