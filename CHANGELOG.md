@@ -13,9 +13,6 @@ and the workspace uses [Semantic Versioning](https://semver.org/) with one share
 
 ### Removed
 
-- The no-op `cli-exit` cargo feature (every crate) and the reserved, empty `process-pool`
-  feature (`nix-assay`). Dependents that name them in `features = [...]` must drop them;
-  the default feature set is now empty and behaviour is unchanged.
 - `nix-assay`: the unused `criterion` dev-dependency.
 
 ### Fixed
@@ -23,6 +20,18 @@ and the workspace uses [Semantic Versioning](https://semver.org/) with one share
 - `nixfetch fetch-git`: `GIT_DIR`, `GIT_WORK_TREE`, `GIT_INDEX_FILE` and the other
   repository-locating variables are cleared for the `git` children, so running `nixfetch`
   inside a git hook no longer clones into / checks out the surrounding repository.
+
+## [0.3.1] - 2026-12-29
+
+### Fixes and other changes
+
+- fix(deps): bump rusqlite from 0.32.1 to 0.41.1 (#6) (fd6b48c)
+- fix(deps): bump sha2 from 0.10.9 to 0.11.1 (#8) (6a79eb9)
+- fix(deps): bump base64 from 0.22.1 to 0.23.1 (#5) (e4bdd95)
+- fix(deps): bump rstest from 0.23.0 to 0.28.0 (#7) (acac5a4)
+- fix(deps): bump the cargo-minor-patch group with 4 updates (#4) (d966141)
+- ci(deps): bump taiki-e/install-action from 2.87.29 to 2.88.1 in the actions-minor-patch group (#3) (8219f5a)
+- chore: make assay an exemplary Rust starter repo (#2) (ecfd491)
 
 ## [0.3.0] - 2026-11-03
 
