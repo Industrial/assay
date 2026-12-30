@@ -21,6 +21,12 @@ and the workspace uses [Semantic Versioning](https://semver.org/) with one share
   repository-locating variables are cleared for the `git` children, so running `nixfetch`
   inside a git hook no longer clones into / checks out the surrounding repository.
 
+## [0.3.3] - 2026-12-30
+
+### Fixes and other changes
+
+- fix(flake): sqlite in mkCrate's buildInputs (#11) (#26) (41178f5)
+
 ## [0.3.2] - 2026-12-30
 
 ### Fixes and other changes

@@ -26,7 +26,7 @@
       }:
         pkgs.rustPlatform.buildRustPackage {
           inherit pname;
-          version = "0.3.2";
+          version = "0.3.3";
           src = pkgs.lib.cleanSourceWith {
             src = ./.;
             filter = path: type: let
