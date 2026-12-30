@@ -42,6 +42,10 @@
           cargoTestFlags = ["-p" cargoPackage];
           doCheck = false;
           nativeBuildInputs = [pkgs.pkg-config];
+          # rusqlite (libsqlite3-sys, not `bundled`) links `-lsqlite3`. Without sqlite here the
+          # link only worked by accident under this flake's own pin, and failed (#11) for a
+          # consumer that sets `assay.inputs.nixpkgs.follows`.
+          buildInputs = [pkgs.sqlite];
           meta = with pkgs.lib; {
             description = "Assay workspace crate: ${cargoPackage}";
             homepage = "https://github.com/Industrial/assay";
