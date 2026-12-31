@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to this workspace (`nix-assay`, `nixq`, `nixdrv`, `nixstore`, `nixfetch`)
+All notable changes to `id_vassay` (until 0.4.2: `nix-assay`, `nixq`, `nixdrv`, `nixstore`, `nixfetch`)
 are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and the workspace uses [Semantic Versioning](https://semver.org/) with one shared version.
 
@@ -20,6 +20,24 @@ and the workspace uses [Semantic Versioning](https://semver.org/) with one share
 - `nixfetch fetch-git`: `GIT_DIR`, `GIT_WORK_TREE`, `GIT_INDEX_FILE` and the other
   repository-locating variables are cleared for the `git` children, so running `nixfetch`
   inside a git hook no longer clones into / checks out the surrounding repository.
+
+## [0.5.0] - 2026-12-31
+
+The crate is `id_vassay` (was `nix-assay`), in Industrial/id_vassay (was Industrial/assay).
+The binary is still `assay`.
+
+### Breaking
+
+- feat!: id_vassay, on id_vdrv, id_vnixq and id_vstore from crates.io. nixdrv, nixfetch, nixq
+  and nixstore are no longer built here: id_vdrv, id_vnixfetch and id_vnixq (nixstore's
+  path-info is `vnixq path-info`). The flake keeps `packages.assay` and drops the four
+  companion packages; the release tarballs keep their names.
+
+### Fixes and other changes
+
+- id_effect and id_effect_cli pinned `=0.13.0`.
+- rusqlite 0.41 through id_vstore 0.3, bundling SQLite 3.54.1 (RUSTSEC-2026-0459).
+- docs: id_vassay in the docs, and where nixq, nixdrv, nixstore and nixfetch went.
 
 ## [0.4.2] - 2026-12-31
 
