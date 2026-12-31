@@ -50,6 +50,9 @@ enum Commands {
     /// Disable tryEval mega-batch (one nix process per claim).
     #[arg(long)]
     no_batch: bool,
+    /// Cases run at once (default: CPUs bounded by memory, or ASSAY_JOBS).
+    #[arg(long, value_name = "N", value_parser = clap::value_parser!(u16).range(1..))]
+    jobs: Option<u16>,
   },
   Discover {
     path: PathBuf,
@@ -104,6 +107,7 @@ fn main() -> ExitCode {
       case_timeout_ms,
       retry_flaky_eval,
       no_batch,
+      jobs,
     } => cmd_run(
       path,
       json,
@@ -113,6 +117,7 @@ fn main() -> ExitCode {
         case_timeout_ms,
         retry_flaky_eval,
         batch_eval: !no_batch,
+        jobs: jobs_from(jobs, std::env::var("ASSAY_JOBS").ok().as_deref()),
         trace: trace_from_env(),
         ..RunOptions::default()
       },
@@ -239,6 +244,14 @@ fn print_text(text: String) -> Effect<(), MainError> {
 
 /// With `ASSAY_TRACE` set, progress notes go to stderr with the time since the previous note
 /// (wall-clock timing lives here, at the edge).
+/// `--jobs`, else `ASSAY_JOBS`, else the memory-bounded default.
+fn jobs_from(flag: Option<u16>, env: Option<&str>) -> usize {
+  flag
+    .map(usize::from)
+    .or_else(|| assay::jobs::parse_jobs_env(env))
+    .unwrap_or_else(assay::default_jobs)
+}
+
 fn trace_from_env() -> Trace {
   if std::env::var_os("ASSAY_TRACE").is_none() {
     return Trace::default();
@@ -253,4 +266,25 @@ fn trace_from_env() -> Trace {
     );
     *last = now;
   })
+}
+
+#[cfg(test)]
+mod jobs_from_tests {
+  use super::jobs_from;
+
+  #[test]
+  fn the_flag_wins_over_the_env() {
+    assert_eq!(jobs_from(Some(3), Some("7")), 3);
+  }
+
+  #[test]
+  fn the_env_wins_over_the_default() {
+    assert_eq!(jobs_from(None, Some("7")), 7);
+  }
+
+  #[test]
+  fn a_bad_env_falls_back_to_the_default() {
+    assert_eq!(jobs_from(None, Some("0")), assay::default_jobs());
+    assert_eq!(jobs_from(None, None), assay::default_jobs());
+  }
 }

@@ -30,6 +30,8 @@ const MIXED: &str = "tests/fixtures/mixed.assay.nix";
 nix_case!(run_smoke_text, ["run", SMOKE], exit: 0, golden: true);
 nix_case!(run_smoke_json, ["run", SMOKE, "--json"], exit: 0, golden: true);
 nix_case!(run_smoke_no_batch, ["run", SMOKE, "--no-batch", "--json"], exit: 0, golden: true);
+// --jobs changes how many cases run at once, never the verdicts.
+nix_case!(run_smoke_jobs_one, ["run", SMOKE, "--jobs", "1", "--json"], exit: 0, golden: false);
 nix_case!(run_dogfood_json, ["run", DOGFOOD, "--json"], exit: 0, golden: true);
 nix_case!(run_mixed_text, ["run", MIXED], exit: 1, golden: true);
 nix_case!(run_mixed_json, ["run", MIXED, "--json"], exit: 1, golden: true);
@@ -37,6 +39,8 @@ nix_case!(run_mixed_json, ["run", MIXED, "--json"], exit: 1, golden: true);
 nix_case!(run_load_error, ["run", "tests/fixtures/load-error.assay.nix"], exit: 1, golden: false);
 
 bin_case!(run_missing_path, ["run", "/nonexistent"], stdin: None, exit: 1, golden: true);
+// --jobs 0 is a usage error (clap: exit 2).
+bin_case!(run_jobs_zero, ["run", "/nonexistent", "--jobs", "0"], stdin: None, exit: 2, golden: false);
 // A malformed JSON suite is a load error (every decode issue goes to stderr).
 bin_case!(run_malformed_suite, ["run", "tests/fixtures/malformed.assay.json"], stdin: None, exit: 1, golden: false);
 bin_case!(discover_dsl_tests, ["discover", "../../nix/assay/tests"], stdin: None, exit: 0, golden: true);

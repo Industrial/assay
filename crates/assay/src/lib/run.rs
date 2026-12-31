@@ -2,7 +2,7 @@
 //!
 //! A run first evaluates every batchable claim in one `nix` process ([`run_batch`]), then runs
 //! the other cases in parallel with [`for_each_par`] under `Concurrency::Bounded(jobs)` (default:
-//! the machine's parallelism). Each such case may be retried (`--retry-flaky-eval`: a bounded
+//! the CPUs, bounded by memory: [`crate::jobs`]). Each such case may be retried (`--retry-flaky-eval`: a bounded
 //! [`Schedule`], transient I/O failures only) and is bounded by `--case-timeout-ms`
 //! (`timeout_fail` -> [`InfraError::Timeout`], the attempt is interrupted and its `nix` killed).
 //! Waits and deadlines use the fiber's executor clock; nothing here reads the wall clock.
@@ -80,9 +80,10 @@ pub struct RunOptions {
   pub trace: Trace,
 }
 
-/// The default parallelism: the machine's available parallelism (4 when unknown).
+/// The default parallelism: the CPUs, bounded by the memory budget (see [`crate::jobs`]).
 pub fn default_jobs() -> usize {
-  std::thread::available_parallelism().map_or(4, |n| n.get())
+  let cpus = std::thread::available_parallelism().map_or(4, |n| n.get());
+  crate::jobs::jobs_for(cpus, crate::jobs::memory_budget())
 }
 
 impl Default for RunOptions {
