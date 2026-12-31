@@ -25,6 +25,7 @@ pub mod eval;
 pub mod fake;
 pub mod files;
 pub mod force;
+pub mod gate;
 pub mod jobs;
 pub mod laws;
 pub mod live;
