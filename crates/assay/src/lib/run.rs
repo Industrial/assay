@@ -2,7 +2,8 @@
 //!
 //! A run first evaluates every batchable claim in one `nix` process ([`run_batch`]), then runs
 //! the other cases in parallel with [`for_each_par`] under `Concurrency::Bounded(jobs)` (default:
-//! the CPUs, bounded by memory: [`crate::jobs`]). Each such case may be retried (`--retry-flaky-eval`: a bounded
+//! the CPUs, bounded by memory: [`crate::jobs`]); suite loads run the same way. Each load and case
+//! also waits for the memory gate ([`Gate`]) to admit it. Each such case may be retried (`--retry-flaky-eval`: a bounded
 //! [`Schedule`], transient I/O failures only) and is bounded by `--case-timeout-ms`
 //! (`timeout_fail` -> [`InfraError::Timeout`], the attempt is interrupted and its `nix` killed).
 //! Waits and deadlines use the fiber's executor clock; nothing here reads the wall clock.
@@ -23,6 +24,7 @@ use crate::compat::load_compat_suite;
 use crate::discover::{SuiteFile, SuiteKind, discover_suites, suite_kind};
 use crate::eval::NixEval;
 use crate::files::{EntryKind, Fs};
+use crate::gate::Gate;
 use crate::outcome::AssayOutcome;
 use crate::verdict::{CaseVerdict, InfraError, case_exit_byte, exit_to_outcome};
 
@@ -76,6 +78,8 @@ pub struct RunOptions {
   pub batch_eval: bool,
   /// How many cases (and suite loads) run at once.
   pub jobs: usize,
+  /// Admits each suite load and case by memory (default: [`Gate::system`]).
+  pub gate: Arc<Gate>,
   /// Sink for `ASSAY_TRACE` progress notes (off by default).
   pub trace: Trace,
 }
@@ -95,6 +99,7 @@ impl Default for RunOptions {
       retry_flaky_eval: false,
       batch_eval: true,
       jobs: default_jobs(),
+      gate: Gate::system(),
       trace: Trace::default(),
     }
   }
@@ -197,16 +202,17 @@ pub fn run_discovered_with(
 ) -> Effect<SuiteReport, InfraError> {
   let jobs = Concurrency::Bounded(opts.jobs.max(1));
   let (eval, fs) = (Arc::clone(&caps.eval), Arc::clone(&caps.fs));
+  let gate = Arc::clone(&opts.gate);
   effect!({
     let suites = ~discover_suites(&caps.fs, &root);
     let load = move |suite: SuiteFile| {
       let prefix = suite.path.display().to_string();
-      load_suite_cases(&eval, &fs, &suite.path).map(move |cases| {
+      gate.guard(load_suite_cases(&eval, &fs, &suite.path).map(move |cases| {
         cases
           .into_iter()
           .map(|(name, claim)| (format!("{prefix}::{name}"), claim))
           .collect::<Vec<_>>()
-      })
+      }))
     };
     let loaded = ~for_each_par(suites, load, jobs);
     let outcomes = ~run_cases(loaded.into_iter().flatten().collect(), caps, opts);
@@ -266,9 +272,10 @@ pub fn run_cases(
   let trace = opts.trace.clone();
   run_batch(batchable, caps.clone(), opts.trace.clone()).flat_map(move |mut outcomes| {
     let jobs = Concurrency::Bounded(opts.jobs.max(1));
+    let gate = Arc::clone(&opts.gate);
     for_each_par(
       isolated,
-      move |(name, claim)| run_case(&caps, name, claim, &opts),
+      move |(name, claim)| gate.guard(run_case(&caps, name, claim, &opts)),
       jobs,
     )
     .map(move |isolated| {
@@ -375,6 +382,7 @@ mod tests {
   fn opts() -> RunOptions {
     RunOptions {
       jobs: 2,
+      gate: crate::gate::Gate::open(),
       ..RunOptions::default()
     }
   }
