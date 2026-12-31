@@ -11,7 +11,7 @@ members = [
 
 # Single version and shared metadata for all workspace crates (inherit with version.workspace = true).
 [workspace.package]
-version = "0.3.3"
+version = "0.3.4"
 edition = "2024"
 # id_effect 0.13 needs rustc >= 1.94.
 rust-version = "1.94"
@@ -23,9 +23,9 @@ homepage = "https://github.com/Industrial/assay"
 # Versions shared by two or more crates; members opt in with `name.workspace = true` (adding
 # their own `features` / `optional`). Internal crates carry `version` so they can be published.
 [workspace.dependencies]
-nixdrv = { path = "crates/nixdrv", version = "0.3.3" }
-nixq = { path = "crates/nixq", version = "0.3.3" }
-nixstore = { path = "crates/nixstore", version = "0.3.3" }
+nixdrv = { path = "crates/nixdrv", version = "0.3.4" }
+nixq = { path = "crates/nixq", version = "0.3.4" }
+nixstore = { path = "crates/nixstore", version = "0.3.4" }
 # Test-only, unpublished: path-only so cargo strips it from packaged manifests.
 bin-contract-support = { path = "crates/bin-contract-support" }
 
