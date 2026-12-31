@@ -21,6 +21,17 @@ and the workspace uses [Semantic Versioning](https://semver.org/) with one share
   repository-locating variables are cleared for the `git` children, so running `nixfetch`
   inside a git hook no longer clones into / checks out the surrounding repository.
 
+## [0.4.2] - 2026-12-31
+
+The last release of `nix-assay`, `nixdrv`, `nixfetch`, `nixq` and `nixstore` from this
+repository: each crate's README names its new home (id_vassay, id_vdrv, id_vnixfetch, id_vnixq).
+v0.4.1 was tagged without this section, so its release workflow stopped before publishing.
+
+### Fixes and other changes
+
+- chore: every crate's README names its new home, for the last 0.4.x release (#33) (e11ec25)
+- chore: 0.4.1, the last release of the crates from this repository (#34) (fe5ee7f)
+
 ## [0.4.0] - 2026-12-31
 
 ### Breaking
