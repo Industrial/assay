@@ -1,5 +1,10 @@
 # nixdrv
 
+> **This crate has moved.** nixdrv 0.4.1 is its last release here: the code now lives in
+> [Industrial/id_vdrv](https://github.com/Industrial/id_vdrv) as the crate
+> [`id_vdrv`](https://crates.io/crates/id_vdrv), binary `vdrv`. Its store paths are now Nix's own (nixdrv's base32 was MSB-first). Old releases stay on
+> crates.io and are not yanked.
+
 Derivation ATerm/JSON parse, field projection, and content-addressed store-path helpers on [id_effect](https://github.com/).
 
 **Doctrine:** pure derivation algebra (`parse`, `project`, `fixed_output_path`); input bytes via the `DrvSourceService` capability (nixq's `JsonSource`: a file or stdin `-`) inside `effect!`; each command returns a typed report rendered at the edge; CLI = `id_effect_cli::run_main` (exit 0 ok, 1 typed failure, 2 usage, 101 defect, 130 Ctrl-C).
