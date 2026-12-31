@@ -1,11 +1,11 @@
 name: Bug report
-description: Something in assay, nixq, nixdrv, nixstore or nixfetch behaves wrongly
+description: Something in assay behaves wrongly (vnixq, vdrv and vnixfetch have their own repos)
 labels: [bug]
 body:
   - type: markdown
     attributes:
       value: |
-        Thanks for the report. Security issues go to the [advisories page](https://github.com/Industrial/assay/security/advisories/new) instead.
+        Thanks for the report. Security issues go to the [advisories page](https://github.com/Industrial/id_vassay/security/advisories/new) instead.
   - type: input
     id: version
     attributes:

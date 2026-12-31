@@ -28,8 +28,8 @@ when Rust or Nix DSL code changed. The pre-push hook mirrors CI.
 
 ## Layout
 
-- `crates/<name>/` — one crate per directory: `assay` (package `nix-assay`, bin `assay`),
-  `nixq`, `nixdrv`, `nixstore`, `nixfetch`.
+- `crates/assay/` — the crate (package `id_vassay`, bin `assay`). nixq, nixdrv, nixstore and
+  nixfetch moved to id_vnixq, id_vdrv and id_vnixfetch (crates.io, exact pins) in 0.5.0.
   - `src/lib/mod.rs` — the library (`[lib] path`); `src/main.rs` — the bin (CLI edge only).
   - `src/lib/caps.rs` — capabilities; `src/lib/live.rs` — live adapters; `src/lib/fake.rs`
     or a `fake` module in `caps.rs` — in-memory fakes.
@@ -48,9 +48,9 @@ when Rust or Nix DSL code changed. The pre-push hook mirrors CI.
 
 - **Capabilities.** I/O goes through a trait whose methods return `Effect<A, E>`, a newtype
   service (`JsonSourceService(Arc<dyn JsonSource>)`), an env alias (`caps!(…)`) and a
-  `layer()` that builds the live env. Reference: `crates/nixq/src/lib/caps.rs`.
-- **Live I/O only in `live.rs`** (or the crate's named adapter module, e.g. `nixstore`'s
-  `db.rs`). Domain code never touches the filesystem, processes or the clock directly.
+  `layer()` that builds the live env. Reference: `crates/assay/src/lib/caps.rs`.
+- **Live I/O only in `live.rs`**. Domain code never touches the filesystem, processes or the
+  clock directly.
 - **Fakes** live behind `#[cfg(any(test, feature = "test-support"))]`; dependents enable the
   `test-support` feature in `[dev-dependencies]`.
 - **Exit codes are a contract.** `0`/`1`/`2` per bin, `101` defect, `130` Ctrl-C. Pinned by

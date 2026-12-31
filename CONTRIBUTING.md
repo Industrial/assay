@@ -10,7 +10,7 @@ reports go through [SECURITY.md](SECURITY.md) — not public issues.
 You need [Nix](https://nixos.org/download) (flakes enabled) and [devenv](https://devenv.sh).
 
 ```bash
-git clone --recurse-submodules https://github.com/Industrial/assay.git
+git clone --recurse-submodules https://github.com/Industrial/id_vassay.git
 cd assay
 git submodule update --init   # if cloned without --recurse-submodules
 devenv shell                  # toolchain from rust-toolchain.toml, moon, treefmt, nextest, …
@@ -38,7 +38,7 @@ Inside `devenv shell` (or prefix with `devenv shell --`):
 ```bash
 moon run :check :test        # compile + nextest + doctests
 moon run :assay              # Nix DSL smoke + dogfood suites (needs nix)
-cargo nextest run -p nixq    # one crate
+cargo nextest run -p id_vassay    # the crate
 ```
 
 | Task | What it runs |
@@ -76,7 +76,7 @@ job aggregates them and is the required check on `main`.
 ## Commits and pull requests
 
 - Use [Conventional Commits](https://www.conventionalcommits.org/): `feat:`, `fix:`, `docs:`,
-  `refactor:`, `perf:`, `test:`, `ci:`, `chore:`; a scope is welcome (`fix(nixfetch): …`);
+  `refactor:`, `perf:`, `test:`, `ci:`, `chore:`; a scope is welcome (`fix(claims): …`);
   mark breaking changes with `!` or a `BREAKING CHANGE:` footer.
 - Add an entry under `## [Unreleased]` in `CHANGELOG.md` for every user-visible change
   (Added / Changed / Fixed / Removed / Security), written for a user. Crate versions change only
@@ -132,8 +132,8 @@ Golden files are byte-exact; never edit or reformat them by hand. Regenerate, th
 diff like code:
 
 ```bash
-BLESS=1 cargo test -p nixq --test bin_contract      # crates/*/tests/golden/*.stdout
-ID_EFFECT_BLESS=1 cargo test -p nix-assay           # crates/assay/testdata/exits/*
+BLESS=1 cargo test -p id_vassay --test bin_contract   # crates/assay/tests/golden/*.stdout
+ID_EFFECT_BLESS=1 cargo test -p id_vassay           # crates/assay/testdata/exits/*
 ```
 
 `assay` bin-contract cases that evaluate Nix are skipped when `nix` is not on `PATH`; bless

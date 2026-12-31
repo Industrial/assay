@@ -1,6 +1,6 @@
 # Assay Nix DSL
 
-Author-facing claim algebra for [Assay](https://github.com/Industrial/assay).
+Author-facing claim algebra for [Assay](https://github.com/Industrial/id_vassay).
 Tests are **data**: plain Nix attrsets the Rust runner evaluates in isolation.
 
 ## Import

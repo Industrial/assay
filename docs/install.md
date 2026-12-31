@@ -7,8 +7,8 @@ Assay needs **Nix on `PATH`** at runtime (`assay run` shells out to `nix eval`).
 ### Nix flake (recommended)
 
 ```bash
-nix run github:Industrial/assay -- --help
-nix run github:Industrial/assay -- run path/to/suite.assay.nix
+nix run github:Industrial/id_vassay -- --help
+nix run github:Industrial/id_vassay -- run path/to/suite.assay.nix
 ```
 
 From a checkout:
@@ -20,7 +20,7 @@ nix run . -- run nix/assay/tests/smoke.assay.nix
 ### Cargo (crates.io)
 
 ```bash
-cargo install nix-assay --locked
+cargo install id_vassay --locked
 assay run path/to/suite.assay.nix
 ```
 
@@ -30,7 +30,7 @@ MSRV).
 ### GitHub release binary
 
 Download the asset for your platform from
-[Releases](https://github.com/Industrial/assay/releases), put it on `PATH`, then:
+[Releases](https://github.com/Industrial/id_vassay/releases), put it on `PATH`, then:
 
 ```bash
 assay --help
@@ -39,7 +39,7 @@ assay --help
 ### From source (devenv)
 
 ```bash
-git clone --recurse-submodules https://github.com/Industrial/assay.git
+git clone --recurse-submodules https://github.com/Industrial/id_vassay.git
 cd assay
 devenv shell -- cargo install --path crates/assay --locked
 ```

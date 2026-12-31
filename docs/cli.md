@@ -59,45 +59,9 @@ Two codes are shared by all of them:
 | `101` | defect, in the runner or in a case (a case defect wins over a failing case) |
 | `130` | Ctrl-C |
 
-### `nixq`
+### The moved tools
 
-| Code | Meaning |
-|------|---------|
-| `0` | ok / predicate true / documents equal |
-| `1` | predicate false (`get` path missing, `has-attrs` false), documents differ, or a typed failure of a JSON command (I/O, bad JSON, attrpath) |
-| `2` | usage error, or any `path-info` failure (e.g. unknown store path) |
-| `101` | defect |
-| `130` | Ctrl-C |
-
-### `nixdrv`
-
-| Code | Meaning |
-|------|---------|
-| `0` | ok |
-| `1` | typed failure (missing file, unparsable derivation, invalid store path or argument) |
-| `2` | usage error |
-| `101` | defect |
-| `130` | Ctrl-C |
-
-### `nixstore`
-
-| Code | Meaning |
-|------|---------|
-| `0` | ok |
-| `1` | typed failure (unknown store path, missing or unreadable `db.sqlite`) |
-| `2` | usage error |
-| `101` | defect |
-| `130` | Ctrl-C |
-
-### `nixfetch`
-
-| Code | Meaning |
-|------|---------|
-| `0` | ok (hash computed, hash matches, fetch verified) |
-| `1` | hash mismatch, and only that |
-| `2` | any other failure (I/O, bad hash string, HTTP, git, timeout) or a usage error |
-| `101` | defect |
-| `130` | Ctrl-C (the `fetch-git` staging dir is removed) |
-
-`fetch-url` / `fetch-git` write `--out` / the destination only after the hash verifies, so a
-non-zero exit never leaves a partial or unverified result behind.
+`nixq`, `nixdrv`, `nixstore` and `nixfetch` were built here until 0.4.x. Their exit codes are
+documented where they live now: [`vnixq`](https://github.com/Industrial/id_vnixq) (nixq, and
+nixstore's `path-info`), [`vdrv`](https://github.com/Industrial/id_vdrv) and
+[`vnixfetch`](https://github.com/Industrial/id_vnixfetch).

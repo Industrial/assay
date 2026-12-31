@@ -36,7 +36,7 @@ dirs and local processes.
 
 Timeouts, retries and backoff are tested on `id_effect::TestExecutor`, whose clock only moves
 when the program sleeps — no real waiting, deterministic results. See `timed` in
-`crates/nixfetch/src/lib/coverage_tests.rs` (fetch timeouts and retries) and the case-timeout
+`id_vnixfetch`'s coverage tests (fetch timeouts and retries) and the case-timeout
 tests in `crates/assay/src/lib/run.rs`.
 
 **Add one** whenever behaviour depends on time. Never `std::thread::sleep` in domain code or its
@@ -47,7 +47,7 @@ tests (the `id_effect_lints` Dylint lints flag it).
 `proptest!` blocks using generators from `id_effect::testing::property` (`arb_unknown`,
 `from_schema`, `prop_check`): the claim laws (`crates/assay/src/lib/laws.rs`), claim codec
 round trips (`claims.rs`) and the shrinker (`prop.rs`). Enabled by the `proptest` feature of
-`id_effect` in `nix-assay`'s `[dev-dependencies]`.
+`id_effect` in `id_vassay`'s `[dev-dependencies]`.
 
 **Add one** for algebraic laws, encode/decode round trips and parsers.
 
@@ -75,7 +75,7 @@ Never edit or reformat golden files by hand — regenerate them and review the d
 
 ```bash
 BLESS=1 cargo test -p <crate> --test bin_contract   # tests/golden/*.stdout
-ID_EFFECT_BLESS=1 cargo test -p nix-assay           # testdata/exits/* (id_effect assert_golden)
+ID_EFFECT_BLESS=1 cargo test -p id_vassay           # testdata/exits/* (id_effect assert_golden)
 ```
 
 A changed golden is a user-visible change: mention it in the commit (`feat!:` / `fix:`) and
@@ -98,14 +98,14 @@ dir).
 smoke suite as well. Run one directly:
 
 ```bash
-cargo run -p nix-assay -- run nix/assay/tests/smoke.assay.nix
+cargo run -p id_vassay -- run nix/assay/tests/smoke.assay.nix
 ```
 
 **Add a case** when you add or change a DSL claim in `nix/assay/default.nix`. Suite verdicts
-are also pinned as goldens (`run_smoke_*`, `run_dogfood_json`) in `nix-assay`'s bin contract,
+are also pinned as goldens (`run_smoke_*`, `run_dogfood_json`) in `id_vassay`'s bin contract,
 so re-bless those too.
 
 ## Benchmarks
 
-`nix-assay` depends on `criterion` for benchmarks; `moon run :bench` runs them when a
+`id_vassay` depends on `criterion` for benchmarks; `moon run :bench` runs them when a
 `benches/` directory exists.
