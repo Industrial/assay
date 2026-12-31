@@ -1,5 +1,10 @@
 # Assay
 
+> **This crate has moved.** nix-assay 0.4.1 is its last release here: the code now lives in
+> [Industrial/id_vassay](https://github.com/Industrial/id_vassay) as the crate
+> [`id_vassay`](https://crates.io/crates/id_vassay), binary `assay`. The binary keeps its name. Old releases stay on
+> crates.io and are not yanked.
+
 Hybrid Nix unit testing: **claims authored as Nix values**, **outcomes produced by a Rust + `id_effect` runner** with isolated evaluation, normalization, and structured reporting.
 
 ## Why hybrid?

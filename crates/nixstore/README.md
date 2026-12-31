@@ -1,5 +1,10 @@
 # nixstore
 
+> **This crate has moved.** nixstore 0.4.1 is its last release here: the code now lives in
+> [Industrial/id_vnixq](https://github.com/Industrial/id_vnixq) as the crate
+> [`id_vnixq`](https://crates.io/crates/id_vnixq), binary `vnixq`. `nixstore path-info` is `vnixq path-info`; the database reader is [id_vstore](https://crates.io/crates/id_vstore)'s `pathinfo`. Old releases stay on
+> crates.io and are not yanked.
+
 Read-only Nix store **path-info** over `db.sqlite` (tier 3 of the Nix→Rust ladder).
 
 **Doctrine:** query `ValidPaths` / `Refs` via the `PathInfoStore` capability (`PathInfoService`, `NixstoreEnv = caps!(PathInfoService)`, `layer(store_root)` opens the connection once) + `effect!`; never shell out to `nix`; never write the DB. `path_info` returns a typed `PathInfoReport` rendered at the edge; CLI = `id_effect_cli::run_main`.
