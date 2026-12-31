@@ -360,7 +360,7 @@ mod tests {
     ClaimCaps {
       eval: Arc::new(eval),
       snapshots: temp_snapshot_store(),
-      path_info: Arc::new(nixstore::MockPathInfoStore::default()),
+      path_info: Arc::new(nixq::store::MockPathInfoStore::default()),
       fs: Arc::new(crate::fake::MemFs::default()),
     }
   }
@@ -485,7 +485,7 @@ mod tests {
     let caps = ClaimCaps {
       eval: Arc::clone(&eval) as Arc<dyn NixEval>,
       snapshots: temp_snapshot_store(),
-      path_info: Arc::new(nixstore::MockPathInfoStore::default()),
+      path_info: Arc::new(nixq::store::MockPathInfoStore::default()),
       fs: Arc::new(crate::fake::MemFs::default()),
     };
     let exec = TestExecutor::new();

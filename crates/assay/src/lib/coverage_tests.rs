@@ -31,7 +31,7 @@ fn run_batch_sync(
   let caps = ClaimCaps {
     eval: Arc::new(eval),
     snapshots: store.clone(),
-    path_info: Arc::new(nixstore::MockPathInfoStore::default()),
+    path_info: Arc::new(nixq::store::MockPathInfoStore::default()),
     fs: Arc::new(crate::fake::MemFs::default()),
   };
   run_test(run_batch(cases.to_vec(), caps, Trace::default()))

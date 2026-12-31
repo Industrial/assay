@@ -12,7 +12,7 @@ ignore = []
 
 [licenses]
 # Only the licenses the current dependency graph actually uses.
-# CDLA-Permissive-2.0: webpki-roots (Mozilla CA bundle, via reqwest/rustls in nixfetch).
+# CDLA-Permissive-2.0: webpki-roots (Mozilla CA bundle, via reqwest/rustls, if a dependency pulls it in).
 allow = [
   "Apache-2.0",
   "BSD-3-Clause",

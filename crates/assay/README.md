@@ -1,9 +1,6 @@
 # Assay
 
-> **This crate has moved.** nix-assay 0.4.1 is its last release here: the code now lives in
-> [Industrial/id_vassay](https://github.com/Industrial/id_vassay) as the crate
-> [`id_vassay`](https://crates.io/crates/id_vassay), binary `assay`. The binary keeps its name. Old releases stay on
-> crates.io and are not yanked.
+> Formerly the crate `nix-assay` (until 0.4.1), in Industrial/assay. The binary is still `assay`.
 
 Hybrid Nix unit testing: **claims authored as Nix values**, **outcomes produced by a Rust + `id_effect` runner** with isolated evaluation, normalization, and structured reporting.
 
@@ -23,7 +20,7 @@ Public docs: [../../docs/authoring.md](../../docs/authoring.md).
 
 Nix DSL reference: [../../nix/assay/README.md](../../nix/assay/README.md).
 
-Competitive comparison (measured): [docs/comparison.md](https://github.com/Industrial/assay/blob/main/docs/comparison.md).
+Competitive comparison (measured): [docs/comparison.md](https://github.com/Industrial/id_vassay/blob/main/docs/comparison.md).
 
 ## Architecture
 
@@ -42,7 +39,7 @@ Nix suites (nix/assay)  →  assay run  →  Rust runner (id_effect)
 
 ## id_effect runner
 
-**Doctrine:** library code returns `Effect` (id_effect 0.13); capabilities are the only I/O; soft assertion results are `CaseVerdict` in `Exit::Success`; infra is `Fail(InfraError)`; panics are `Die`. The CLI is a thin `id_effect_cli::run_main` edge (via `nixstore::edge::run_main_coded_by`).
+**Doctrine:** library code returns `Effect` (id_effect 0.13); capabilities are the only I/O; soft assertion results are `CaseVerdict` in `Exit::Success`; infra is `Fail(InfraError)`; panics are `Die`. The CLI is a thin `id_effect_cli::run_main` edge (via `nixq::store::edge::run_main_coded_by`, id_vnixq).
 
 ### Core signatures
 
@@ -72,7 +69,7 @@ Each capability is a trait whose methods return `Effect`, behind a service newty
 |------------|---------------------|------|--------------|
 | Nix evaluator | `NixEvalService` (`NixEval`) | suite / compat load, batch and per-claim eval | `LiveNixEval` (`nix eval` via `tokio::process`, killed on interrupt) |
 | Snapshot store | `SnapshotService` | golden read/write under `testdata/goldens/` | `SnapshotStore` over `Fs` |
-| Store path-info | `nixstore::PathInfoService` | `pathInfo` claims | `LazyPathInfoStore` (opens `db.sqlite` on the first query) |
+| Store path-info | `nixq::store::PathInfoService` (id_vnixq) | `pathInfo` claims | `LazyPathInfoStore` (opens `db.sqlite` on the first query) |
 | Filesystem | `FsService` (`Fs`) | suite reads, discovery, snapshots | `LiveFs` (`std::fs` on the executor's blocking pool) |
 
 Per-claim environments: `EvalEnv`, `SnapshotEnv`, `PathInfoEnv`, `FsEnv`, `SuiteEnv`; a run
@@ -144,13 +141,13 @@ The runner maps `expr` / `expected` to internal `eq` claims. Fixtures live under
 ## Development
 
 ```bash
-devenv shell -- cargo test -p nix-assay
-devenv shell -- cargo clippy -p nix-assay --all-targets -- -D warnings
+devenv shell -- cargo test -p id_vassay
+devenv shell -- cargo clippy -p id_vassay --all-targets -- -D warnings
 ```
 
 ## Status
 
-The runner is on id_effect 0.13 (MSRV 1.94); see [CHANGELOG.md](../../CHANGELOG.md). The Nix DSL in `nix/assay/` is stable as **data**.
+The runner is on id_effect 0.13 (MSRV 1.95); see [CHANGELOG.md](../../CHANGELOG.md). The Nix DSL in `nix/assay/` is stable as **data**.
 
 Evaluator backend: process-isolated `nix eval` is the v1 Live provider; the Nix C API remains **optional**.
 

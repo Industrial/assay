@@ -2,8 +2,8 @@
 
 ## Supported versions
 
-Only the latest minor release line receives fixes. All five crates (`nix-assay`, `nixq`,
-`nixdrv`, `nixstore`, `nixfetch`) share one version, so this applies to all of them.
+Only the latest minor release line of `id_vassay` receives fixes. The tools that moved out
+in 0.5.0 (id_vnixq, id_vdrv, id_vnixfetch) are reported in their own repositories.
 
 | Version | Supported |
 |---------|-----------|
@@ -14,7 +14,7 @@ Only the latest minor release line receives fixes. All five crates (`nix-assay`,
 
 Please **do not open a public issue**. Report privately through GitHub Security Advisories:
 go to the repository's **Security** tab and click
-[**Report a vulnerability**](https://github.com/Industrial/assay/security/advisories/new).
+[**Report a vulnerability**](https://github.com/Industrial/id_vassay/security/advisories/new).
 
 Include the affected version (`assay --version`), your platform and Nix version, and a minimal
 reproduction (a suite file, command line or input) if you have one.
@@ -31,7 +31,7 @@ This is a small, volunteer-maintained project; these are targets, not guarantees
 ## Scope
 
 In scope: the crates and binaries in this repository and the release artifacts built from
-it. Of particular interest: `nixfetch` hash verification bypasses, path traversal or unsafe
+it. Of particular interest: claim verification bypasses, path traversal or unsafe
 temp-file handling, and argument injection into the `nix` / `git` subprocesses the tools run.
 
 Out of scope: vulnerabilities in Nix itself or in the Nix expressions a suite evaluates —

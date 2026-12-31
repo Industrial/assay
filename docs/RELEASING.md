@@ -2,8 +2,8 @@
 
 A release is a `v<version>` tag on `main`. Pushing the tag runs
 [`.github/workflows/release.yml`](../.github/workflows/release.yml), which builds the binaries,
-creates the GitHub release and publishes the crates. All five crates (`nix-assay`, `nixq`,
-`nixdrv`, `nixstore`, `nixfetch`) share one version and one `CHANGELOG.md`
+creates the GitHub release and publishes the crate `id_vassay` (one version, one `CHANGELOG.md`).
+Its id_v* dependencies are released from their own repositories.
 ([Keep a Changelog](https://keepachangelog.com/en/1.1.0/)).
 
 ## Prepare the release PR
@@ -48,27 +48,27 @@ The workflow then runs, in order:
 
 ```bash
 # GitHub release assets, checksums and provenance
-gh release download "v$v" --repo Industrial/assay --pattern 'assay-x86_64-unknown-linux-gnu.tar.gz*'
+gh release download "v$v" --repo Industrial/id_vassay --pattern 'assay-x86_64-unknown-linux-gnu.tar.gz*'
 sha256sum -c assay-x86_64-unknown-linux-gnu.tar.gz.sha256
-gh attestation verify assay-x86_64-unknown-linux-gnu.tar.gz --repo Industrial/assay
+gh attestation verify assay-x86_64-unknown-linux-gnu.tar.gz --repo Industrial/id_vassay
 
 # crates.io and the flake
-cargo install nix-assay --locked --version "$v" && assay --version
-nix run "github:Industrial/assay/v$v" -- --version
+cargo install id_vassay --locked --version "$v" && assay --version
+nix run "github:Industrial/id_vassay/v$v" -- --version
 ```
 
-docs.rs builds each crate on publish; check `https://docs.rs/nix-assay/<version>`.
+docs.rs builds the crate on publish; check `https://docs.rs/id_vassay/<version>`.
 
 ## Nix consumers
 
 The `program-assay.nix` module in
 [`Industrial/cursor-setup`](https://github.com/Industrial/cursor-setup) pins a version and the
 hash of `assay-x86_64-unknown-linux-gnu.tar.gz` (`releaseHash`); with `releaseHash = null` it
-falls back to `nix run github:Industrial/assay/v<version>`. After a release, bump both:
+falls back to `nix run github:Industrial/id_vassay/v<version>`. After a release, bump both:
 
 ```bash
 nix store prefetch-file --json \
-  "https://github.com/Industrial/assay/releases/download/v$v/assay-x86_64-unknown-linux-gnu.tar.gz" \
+  "https://github.com/Industrial/id_vassay/releases/download/v$v/assay-x86_64-unknown-linux-gnu.tar.gz" \
   | jq -r .hash
 ```
 
@@ -82,8 +82,7 @@ nix store prefetch-file --json \
   first crate already published. Publish the rest by hand, in order, after `cargo login`:
 
   ```bash
-  cargo publish --locked -p nixfetch   # each crate not yet on crates.io:
-                                       # nixstore → nixq → nixdrv → nixfetch → nix-assay
+  cargo publish --locked -p id_vassay
   ```
 
 - **A bad version shipped**: never re-publish it. Yank it

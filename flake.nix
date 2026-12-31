@@ -26,7 +26,7 @@
       }:
         pkgs.rustPlatform.buildRustPackage {
           inherit pname;
-          version = "0.4.2";
+          version = "0.5.0";
           src = pkgs.lib.cleanSourceWith {
             src = ./.;
             filter = path: type: let
@@ -48,7 +48,7 @@
           buildInputs = [pkgs.sqlite];
           meta = with pkgs.lib; {
             description = "Assay workspace crate: ${cargoPackage}";
-            homepage = "https://github.com/Industrial/assay";
+            homepage = "https://github.com/Industrial/id_vassay";
             license = licenses.mit;
             inherit mainProgram;
           };
@@ -56,13 +56,9 @@
     in {
       assay = mkCrate {
         pname = "assay";
-        cargoPackage = "nix-assay";
+        cargoPackage = "id_vassay";
         mainProgram = "assay";
       };
-      nixq = mkCrate {pname = "nixq";};
-      nixdrv = mkCrate {pname = "nixdrv";};
-      nixstore = mkCrate {pname = "nixstore";};
-      nixfetch = mkCrate {pname = "nixfetch";};
       default = self.packages.${system}.assay;
     });
 

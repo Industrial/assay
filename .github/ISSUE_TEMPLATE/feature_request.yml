@@ -27,8 +27,4 @@ body:
       label: Area
       options:
         - assay (runner / DSL)
-        - nixq
-        - nixdrv
-        - nixstore
-        - nixfetch
         - docs / packaging

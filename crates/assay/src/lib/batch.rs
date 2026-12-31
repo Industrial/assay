@@ -469,7 +469,7 @@ mod tests {
     ClaimCaps {
       eval: Arc::new(eval),
       snapshots: store.clone(),
-      path_info: Arc::new(nixstore::MockPathInfoStore::default()),
+      path_info: Arc::new(nixq::store::MockPathInfoStore::default()),
       fs: Arc::new(MemFs::default()),
     }
   }
@@ -1031,7 +1031,7 @@ mod tests {
     let caps = ClaimCaps {
       eval: Arc::new(eval),
       snapshots: SnapshotStore::new(PathBuf::from("/tmp/assay-batch-trace")),
-      path_info: Arc::new(nixstore::MockPathInfoStore::default()),
+      path_info: Arc::new(nixq::store::MockPathInfoStore::default()),
       fs: Arc::new(MemFs::default()),
     };
     let _ = run_test(run_batch(one_eq(), caps, trace));

@@ -18,7 +18,7 @@ use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::{Arc, Mutex, PoisonError};
 
 use id_effect::{Effect, Layer, suspend, sync};
-use nixstore::edge::from_result;
+use nixq::store::edge::from_result;
 use serde_json::Value;
 
 use crate::caps::{
@@ -282,7 +282,7 @@ pub fn fake_layer_with_fs<E: Send + 'static>(
   layer_from(
     NixEvalService(Arc::new(eval)),
     SnapshotService(temp_snapshot_store()),
-    PathInfoService(Arc::new(nixstore::MockPathInfoStore::default())),
+    PathInfoService(Arc::new(nixq::store::MockPathInfoStore::default())),
     FsService(Arc::new(fs)),
   )
 }
