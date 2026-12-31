@@ -21,6 +21,20 @@ and the workspace uses [Semantic Versioning](https://semver.org/) with one share
   repository-locating variables are cleared for the `git` children, so running `nixfetch`
   inside a git hook no longer clones into / checks out the surrounding repository.
 
+## [0.4.0] - 2026-12-31
+
+### Breaking
+
+- feat(run)!: a memory gate admits each suite load and case (08411ae)
+
+### Features
+
+- feat(run): --jobs, ASSAY_JOBS and a memory-bounded default job count (4cfceb6)
+
+### Fixes and other changes
+
+- chore(moon): share the task cache between worktrees (casOutputsCache + sharedWorktreeCache) (#30) (015c3f6)
+
 ## [0.3.4] - 2026-12-31
 
 ### Fixes and other changes
