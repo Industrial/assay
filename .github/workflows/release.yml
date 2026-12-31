@@ -82,7 +82,7 @@ jobs:
           persist-credentials: false
       - uses: ./.github/actions/setup-rust
       - name: Build
-        run: cargo build -p nix-assay --release --locked --target ${{ matrix.target }}
+        run: cargo build -p id_vassay --release --locked --target ${{ matrix.target }}
       - name: Package
         env:
           TARGET: ${{ matrix.target }}
@@ -154,7 +154,7 @@ jobs:
         with:
           persist-credentials: false
       - uses: ./.github/actions/setup-rust
-      # Publishes in dependency order (nixstore, nixq, nixdrv, nixfetch, nix-assay). A crate whose
+      # Publishes id_vassay (its id_v* dependencies come from crates.io). A crate whose
       # version is already on crates.io stops the run; see docs/RELEASING.md to resume.
       - run: cargo publish --workspace --locked
         env:

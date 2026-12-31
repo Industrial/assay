@@ -9,7 +9,7 @@ use std::sync::Arc;
 use serde_json::Value;
 
 use id_effect::{Effect, fail, need, succeed, sync};
-use nixstore::PathInfoStore;
+use nixq::store::PathInfoStore;
 
 use crate::caps::{
   AssayEnv, EvalEnv, FsService, NixEvalService, PathInfoEnv, PathInfoService, SnapshotEnv,
@@ -479,14 +479,14 @@ fn interpret_path_info(
   referrers: bool,
   closure_size: bool,
 ) -> Effect<AssayOutcome, InfraError> {
-  let opts = nixstore::QueryOpts {
-    include_referrers: referrers,
-    include_closure_size: closure_size,
+  let opts = nixq::store::QueryOpts {
+    referrers,
+    closure_size,
   };
   store
     .query(path, opts)
     .map(move |info| {
-      let actual = info.to_json_value();
+      let actual = nix_store_core::pathinfo::to_json(&info);
       if value_contains_subset(&actual, &expect) {
         AssayOutcome::Pass
       } else {
@@ -1085,7 +1085,7 @@ mod tests {
 
   #[test]
   fn path_info_subset_pass_fail() {
-    use nixstore::{MockPathInfoStore, PathInfo};
+    use nixq::store::{MockPathInfoStore, PathInfo};
     let mock = Arc::new(MockPathInfoStore::default());
     mock.set(PathInfo {
       path: "/nix/store/x-a".into(),
@@ -1100,7 +1100,7 @@ mod tests {
       referrers: None,
       closure_size: None,
     });
-    let mock: Arc<dyn nixstore::PathInfoStore> = mock;
+    let mock: Arc<dyn nixq::store::PathInfoStore> = mock;
     let query = |n: u64| {
       path_info_claim(
         "/nix/store/x-a".into(),
@@ -1124,7 +1124,7 @@ mod tests {
 
   #[test]
   fn path_info_without_a_store_database_is_a_case_error() {
-    let store: Arc<dyn nixstore::PathInfoStore> = Arc::new(crate::live::LazyPathInfoStore::new(
+    let store: Arc<dyn nixq::store::PathInfoStore> = Arc::new(crate::live::LazyPathInfoStore::new(
       "/nonexistent/assay-store",
     ));
     let claim = path_info_claim("/nix/store/x-a".into(), serde_json::json!({}), false, false)

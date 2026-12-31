@@ -31,7 +31,7 @@ use std::sync::{Arc, OnceLock};
 use std::task::Poll;
 
 use id_effect::{Ctx, Effect, HNil, die, fail, succeed, suspend};
-use nixstore::{PathInfo, PathInfoStore, QueryOpts, SqlitePathInfoStore};
+use nixq::store::{PathInfo, PathInfoStore, QueryOpts, SqlitePathInfoStore};
 use serde_json::Value;
 use tokio::sync::oneshot;
 
@@ -278,7 +278,7 @@ impl Fs for LiveFs {
 
 /// The store database under `store_root`, opened on the first query and kept open after.
 ///
-/// Opening lazily (rather than with `nixstore::layer`, which opens when the layer is built)
+/// Opening lazily (rather than with `nixq::store::layer`, which opens when the layer is built)
 /// keeps today's contract: a suite without `pathInfo` claims never touches the database, and a
 /// missing or unreadable database fails only the claims that query it (each gets the same
 /// cached open error as its verdict) instead of aborting the whole run.
@@ -288,7 +288,7 @@ pub struct LazyPathInfoStore {
 
 struct LazyStore {
   store_root: PathBuf,
-  store: OnceLock<Result<Arc<SqlitePathInfoStore>, nixstore::InfraError>>,
+  store: OnceLock<Result<Arc<SqlitePathInfoStore>, nixq::store::InfraError>>,
 }
 
 impl LazyPathInfoStore {
@@ -304,7 +304,7 @@ impl LazyPathInfoStore {
 }
 
 impl LazyStore {
-  fn opened(&self) -> Result<Arc<SqlitePathInfoStore>, nixstore::InfraError> {
+  fn opened(&self) -> Result<Arc<SqlitePathInfoStore>, nixq::store::InfraError> {
     self
       .store
       .get_or_init(|| SqlitePathInfoStore::open(&self.store_root).map(Arc::new))
@@ -313,7 +313,7 @@ impl LazyStore {
 }
 
 impl PathInfoStore for LazyPathInfoStore {
-  fn query(&self, path: &str, opts: QueryOpts) -> Effect<PathInfo, nixstore::InfraError> {
+  fn query(&self, path: &str, opts: QueryOpts) -> Effect<PathInfo, nixq::store::InfraError> {
     let (inner, path) = (Arc::clone(&self.inner), path.to_owned());
     suspend(move || match inner.opened() {
       Ok(store) => store.query(&path, opts),
@@ -405,12 +405,12 @@ mod tests {
   fn lazy_store_fails_queries_without_a_database() {
     let store = LazyPathInfoStore::new("/nonexistent/assay-store");
     let opts = QueryOpts {
-      include_referrers: false,
-      include_closure_size: false,
+      referrers: false,
+      closure_size: false,
     };
     let first = expect_exit_failure(run_test(store.query("/nix/store/x-a", opts)));
     assert!(
-      matches!(first, nixstore::InfraError::DbMissing(_)),
+      matches!(first, nixq::store::InfraError::DbMissing(_)),
       "{first:?}"
     );
     // The open error is cached: the second query reports the same error.
@@ -422,12 +422,11 @@ mod tests {
 
   #[test]
   fn lazy_store_opens_a_real_database_once_and_answers_queries() {
-    let root =
-      std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../nixstore/fixtures/minimal");
+    let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("fixtures/store/minimal");
     let store = LazyPathInfoStore::new(root);
     let opts = QueryOpts {
-      include_referrers: true,
-      include_closure_size: true,
+      referrers: true,
+      closure_size: true,
     };
     let a = "/nix/store/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa-a";
     let info = expect_exit_success(run_test(store.query(a, opts)));
@@ -437,7 +436,7 @@ mod tests {
     assert_eq!(again.nar_hash, info.nar_hash);
     assert!(matches!(
       expect_exit_failure(run_test(store.query("/nix/store/missing", opts))),
-      nixstore::InfraError::UnknownPath(_)
+      nixq::store::InfraError::UnknownPath(_)
     ));
   }
 }

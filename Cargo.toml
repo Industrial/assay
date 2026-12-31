@@ -3,10 +3,6 @@ resolver = "3"
 members = [
   "crates/assay",
   "crates/bin-contract-support",
-  "crates/nixdrv",
-  "crates/nixfetch",
-  "crates/nixq",
-  "crates/nixstore",
 ]
 
 # Single version and shared metadata for all workspace crates (inherit with version.workspace = true).
@@ -17,20 +13,24 @@ edition = "2024"
 rust-version = "1.94"
 license = "MIT"
 authors = ["Industrial <tom.wieland@gmail.com>"]
-repository = "https://github.com/Industrial/assay"
-homepage = "https://github.com/Industrial/assay"
+repository = "https://github.com/Industrial/id_vassay"
+homepage = "https://github.com/Industrial/id_vassay"
 
 # Versions shared by two or more crates; members opt in with `name.workspace = true` (adding
 # their own `features` / `optional`). Internal crates carry `version` so they can be published.
 [workspace.dependencies]
-nixdrv = { path = "crates/nixdrv", version = "0.4.2" }
-nixq = { path = "crates/nixq", version = "0.4.2" }
-nixstore = { path = "crates/nixstore", version = "0.4.2" }
+# The moved crates, from crates.io and pinned exactly (each is its own id_v* repo, tag-pinned).
+# The `nixdrv`/`nixq` names keep the code's paths; nixstore's side is `nixq::store`.
+nixdrv = { package = "id_vdrv", version = "=0.1.1" }
+nixq = { package = "id_vnixq", version = "=0.2.0" }
+# The path-info JSON (`pathinfo::to_json`), the reader under `nixq::store`.
+id_vstore = "=0.3.0"
 # Test-only, unpublished: path-only so cargo strips it from packaged manifests.
 bin-contract-support = { path = "crates/bin-contract-support" }
 
-id_effect = "0.13.0"
-id_effect_cli = "0.13.0"
+# One id_effect per build, pinned exactly (the owner's rule, 2026-12-31: 0.13 everywhere).
+id_effect = "=0.13.0"
+id_effect_cli = "=0.13.0"
 
 base64 = "0.23"
 clap = { version = "4.4", features = ["derive"] }

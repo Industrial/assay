@@ -5,7 +5,7 @@ use std::sync::Arc;
 
 use id_effect::schema::ParseErrors;
 use id_effect::{Effect, fail};
-use nixstore::edge::from_result;
+use nixq::store::edge::from_result;
 use serde_json::Value;
 
 use crate::claims::Claim;

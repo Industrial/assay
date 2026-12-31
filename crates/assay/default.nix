@@ -22,7 +22,7 @@ pkgs.writeShellApplication {
       exit 127
     fi
     if [[ ! -x "$bin" ]] || [[ -n "$(find "$root/crates" -name '*.rs' -newer "$bin" 2>/dev/null | head -n1)" ]]; then
-      cargo build -p nix-assay --manifest-path "$manifest"
+      cargo build -p id_vassay --manifest-path "$manifest"
     fi
     exec "$bin" "$@"
   '';

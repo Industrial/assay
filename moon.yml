@@ -181,7 +181,7 @@ tasks:
     command: 'bash'
     args:
       - '-c'
-      - 'cargo build -p nix-assay && ./target/debug/assay run nix/assay/tests/smoke.assay.nix && ./target/debug/assay run nix/assay/tests/dogfood.assay.nix'
+      - 'cargo build -p id_vassay && ./target/debug/assay run nix/assay/tests/smoke.assay.nix && ./target/debug/assay run nix/assay/tests/dogfood.assay.nix'
     inputs:
       - 'Cargo.toml'
       - 'Cargo.lock'

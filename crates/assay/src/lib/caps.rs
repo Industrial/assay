@@ -12,7 +12,7 @@ use std::path::PathBuf;
 use std::sync::Arc;
 
 use id_effect::{Layer, caps, hlist};
-pub use nixstore::PathInfoService;
+pub use nixq::store::PathInfoService;
 
 use crate::eval::NixEval;
 use crate::files::Fs;

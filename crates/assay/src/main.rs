@@ -14,7 +14,7 @@ use std::time::Instant;
 
 use clap::{Parser, Subcommand};
 use id_effect::{Effect, suspend};
-use nixstore::edge::{CliError, from_result, run_main_coded_by};
+use nixq::store::edge::{CliError, from_result, run_main_coded_by};
 use serde::Serialize;
 
 use assay::{

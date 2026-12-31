@@ -4,7 +4,7 @@ use std::path::{Path, PathBuf};
 use std::sync::Arc;
 
 use id_effect::{Effect, fail, succeed};
-use nixstore::edge::from_result;
+use nixq::store::edge::from_result;
 use serde_json::Value;
 
 use crate::files::Fs;
