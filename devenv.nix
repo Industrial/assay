@@ -59,7 +59,7 @@
   };
 
   # packages-rust-dev also ships nixpkgs rustc/clippy/rustfmt, which shadow the
-  # rust-overlay toolchain on PATH. id_effect 0.13 needs rustc >= 1.94, so put the
+  # rust-overlay toolchain on PATH. id_vassay needs rustc >= 1.95, so put the
   # languages.rust toolchain first.
   enterShell = lib.mkAfter ''
     export PATH="${config.languages.rust.toolchainPackage}/bin:$PATH"

@@ -21,7 +21,7 @@ The devenv shell imports shared Nix modules from
 input. The only submodule is `.claude-setup`
 ([`Industrial/claude-setup`](https://github.com/Industrial/claude-setup); `.claude` symlinks
 into it), which holds agent configuration and is not needed to build. The Rust toolchain is
-pinned by `rust-toolchain.toml`; the MSRV is **1.94** (`rust-version` in `Cargo.toml`,
+pinned by `rust-toolchain.toml`; the MSRV is **1.95** (`rust-version` in `Cargo.toml`,
 required by id_effect 0.13).
 
 Entering `devenv shell` installs the git hooks. The hooks are shared by every worktree of a

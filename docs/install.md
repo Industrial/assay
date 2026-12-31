@@ -24,8 +24,8 @@ cargo install id_vassay --locked
 assay run path/to/suite.assay.nix
 ```
 
-Building from source needs Rust **1.94** or newer (the workspace `rust-version`; id_effect 0.13's
-MSRV).
+Building from source needs Rust **1.95** or newer (the workspace `rust-version`; id_effect 0.13's
+MSRV is 1.94, and id_vstore's build-time Voltaic compiler needs 1.95).
 
 ### GitHub release binary
 

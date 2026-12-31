@@ -8,7 +8,7 @@ feature boundaries. Human contributors: see [CONTRIBUTING.md](CONTRIBUTING.md) a
 ## Build / test / verify
 
 Run inside `devenv shell` (or prefix each with `devenv shell --`). The toolchain is pinned by
-`rust-toolchain.toml`; MSRV is 1.94.
+`rust-toolchain.toml`; MSRV is 1.95.
 
 ```bash
 moon run :build         # cargo build

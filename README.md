@@ -85,7 +85,7 @@ devenv shell -- moon run :lint-effect   # id_effect_lints via Dylint (also pre-p
 `:lint-effect` runs [`scripts/dylint.sh`](scripts/dylint.sh). Its first run installs the
 lints' pinned nightly (rustup, under `.devenv/state/rustup`) and `cargo-dylint` /
 `dylint-link` (under `.devenv/state/dylint-tools`); the script pins both versions. Outside
-devenv it needs `rustup` and installs the tools into cargo's default bin dir. The workspace needs Rust 1.94+ (MSRV; the toolchain is pinned in
+devenv it needs `rustup` and installs the tools into cargo's default bin dir. The workspace needs Rust 1.95+ (MSRV; the toolchain is pinned in
 `rust-toolchain.toml`); see [CHANGELOG.md](CHANGELOG.md) for releases.
 
 ## Contributing

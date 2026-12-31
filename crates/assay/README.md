@@ -147,7 +147,7 @@ devenv shell -- cargo clippy -p id_vassay --all-targets -- -D warnings
 
 ## Status
 
-The runner is on id_effect 0.13 (MSRV 1.94); see [CHANGELOG.md](../../CHANGELOG.md). The Nix DSL in `nix/assay/` is stable as **data**.
+The runner is on id_effect 0.13 (MSRV 1.95); see [CHANGELOG.md](../../CHANGELOG.md). The Nix DSL in `nix/assay/` is stable as **data**.
 
 Evaluator backend: process-isolated `nix eval` is the v1 Live provider; the Nix C API remains **optional**.
 
