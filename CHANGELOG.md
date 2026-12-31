@@ -35,7 +35,7 @@ The binary is still `assay`.
 
 ### Fixes and other changes
 
-- id_effect and id_effect_cli pinned `=0.13.0`.
+- id_effect and id_effect_cli pinned `=0.13.0`; Rust 1.95 (toolchain and MSRV), for id_vstore's build-time Voltaic compiler.
 - rusqlite 0.41 through id_vstore 0.3, bundling SQLite 3.54.1 (RUSTSEC-2026-0459).
 - docs: id_vassay in the docs, and where nixq, nixdrv, nixstore and nixfetch went.
 
