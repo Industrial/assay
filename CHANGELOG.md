@@ -21,6 +21,12 @@ and the workspace uses [Semantic Versioning](https://semver.org/) with one share
   repository-locating variables are cleared for the `git` children, so running `nixfetch`
   inside a git hook no longer clones into / checks out the surrounding repository.
 
+## [0.5.1] - 2027-01-01
+
+### Fixes and other changes
+
+- chore(deps): bump 2 dependencies to their latest releases (#39) (753f57c)
+
 ## [0.5.0] - 2026-12-31
 
 The crate is `id_vassay` (was `nix-assay`), in Industrial/id_vassay (was Industrial/assay).
