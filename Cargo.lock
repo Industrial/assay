@@ -848,9 +848,9 @@ dependencies = [
 
 [[package]]
 name = "id_vdrv"
-version = "0.1.1"
+version = "0.1.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c52365d527e0eea1c58ee0e2b7158ec8672cad69f5d017ef40c5e57b9090bfd9"
+checksum = "d92ba84fdd90531fbb2d01912b325e9ddd7075ed24ba8cf09ccff407e6ab5884"
 dependencies = [
  "clap",
  "hex",
@@ -865,9 +865,9 @@ dependencies = [
 
 [[package]]
 name = "id_vnixq"
-version = "0.2.0"
+version = "0.2.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a7a238ca50ee4ae2aaf319492caee3d21e91e0dd2df520cb3739d93ca198867c"
+checksum = "b824b33cfe91132baa5834e7da7210693bb3abe46c078f5549ba343661502725"
 dependencies = [
  "clap",
  "id_effect",
