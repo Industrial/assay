@@ -22,8 +22,8 @@ homepage = "https://github.com/Industrial/id_vassay"
 [workspace.dependencies]
 # The moved crates, from crates.io and pinned exactly (each is its own id_v* repo, tag-pinned).
 # The `nixdrv`/`nixq` names keep the code's paths; nixstore's side is `nixq::store`.
-nixdrv = { package = "id_vdrv", version = "=0.1.1" }
-nixq = { package = "id_vnixq", version = "=0.2.0" }
+nixdrv = { package = "id_vdrv", version = "=0.1.2" }
+nixq = { package = "id_vnixq", version = "=0.2.1" }
 # The path-info JSON (`pathinfo::to_json`), the reader under `nixq::store`.
 id_vstore = "=0.3.0"
 # Test-only, unpublished: path-only so cargo strips it from packaged manifests.
