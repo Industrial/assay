@@ -22,16 +22,16 @@ homepage = "https://github.com/Industrial/id_vassay"
 [workspace.dependencies]
 # The moved crates, from crates.io and pinned exactly (each is its own id_v* repo, tag-pinned).
 # The `nixdrv`/`nixq` names keep the code's paths; nixstore's side is `nixq::store`.
-nixdrv = { package = "id_vdrv", version = "=0.1.2" }
-nixq = { package = "id_vnixq", version = "=0.2.1" }
+nixdrv = { package = "id_vdrv", version = "=0.1.3" }
+nixq = { package = "id_vnixq", version = "=0.2.2" }
 # The path-info JSON (`pathinfo::to_json`), the reader under `nixq::store`.
-id_vstore = "=0.3.0"
+id_vstore = "=0.3.1"
 # Test-only, unpublished: path-only so cargo strips it from packaged manifests.
 bin-contract-support = { path = "crates/bin-contract-support" }
 
 # One id_effect per build, pinned exactly (the owner's rule, 2026-12-31: 0.13 everywhere).
-id_effect = "=0.13.0"
-id_effect_cli = "=0.13.0"
+id_effect = "=0.15.0"
+id_effect_cli = "=0.15.0"
 
 base64 = "0.23"
 clap = { version = "4.4", features = ["derive"] }
