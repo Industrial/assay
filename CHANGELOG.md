@@ -21,6 +21,12 @@ and the workspace uses [Semantic Versioning](https://semver.org/) with one share
   repository-locating variables are cleared for the `git` children, so running `nixfetch`
   inside a git hook no longer clones into / checks out the surrounding repository.
 
+## [0.5.2] - 2027-01-02
+
+### Fixes and other changes
+
+- chore(deps): bump 5 dependencies to their latest releases (#42) (ba832d4)
+
 ## [0.5.1] - 2027-01-01
 
 ### Fixes and other changes
