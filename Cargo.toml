@@ -7,7 +7,7 @@ members = [
 
 # Single version and shared metadata for all workspace crates (inherit with version.workspace = true).
 [workspace.package]
-version = "0.5.1"
+version = "0.5.2"
 edition = "2024"
 # id_effect 0.13 needs rustc >= 1.94; id_vstore's build-time Voltaic compiler (voltaic 3.1) uses
 # `if let` guards, stable since 1.95.
